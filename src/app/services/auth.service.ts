@@ -11,7 +11,7 @@ export interface Profile {
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private supabase: SupabaseClient;
+  readonly supabase: SupabaseClient;
 
   readonly #user = signal<User | null>(null);
   readonly #profile = signal<Profile | null>(null);
@@ -44,33 +44,11 @@ export class AuthService {
     this.#ready.set(true);
   }
 
-  async ingresarAlTorneo(nickname: string, avatarUrl: string) {
+  async login(nickname: string) {
     const email = `${nickname.toLowerCase().replace(/\s/g, '')}@superliga.local`;
     const password = 'SuperLigaPassword123!';
 
     const { data, error } = await this.supabase.auth.signInWithPassword({ email, password });
-
-    if (error?.message?.includes('Invalid login credentials')) {
-      const { data: signUp, error: signUpError } = await this.supabase.auth.signUp({
-        email,
-        password,
-      });
-
-      if (signUpError) throw signUpError;
-      if (!signUp.user) throw new Error('No se pudo crear el usuario');
-
-      const { error: profileError } = await this.supabase.from('profiles').insert({
-        id: signUp.user.id,
-        nickname,
-        avatar_url: avatarUrl,
-      });
-
-      if (profileError) throw profileError;
-
-      this.#user.set(signUp.user);
-      await this.#loadProfile(signUp.user.id);
-      return signUp;
-    }
 
     if (error) throw error;
 
@@ -81,6 +59,44 @@ export class AuthService {
     return data;
   }
 
+  async register(nickname: string, avatarUrl: string) {
+    const email = `${nickname.toLowerCase().replace(/\s/g, '')}@superliga.local`;
+    const password = 'SuperLigaPassword123!';
+
+    const { data: signUp, error: signUpError } = await this.supabase.auth.signUp({
+      email,
+      password,
+    });
+
+    if (signUpError) throw signUpError;
+    if (!signUp.user) throw new Error('No se pudo crear el usuario');
+
+    const { error: profileError } = await this.supabase.from('profiles').insert({
+      id: signUp.user.id,
+      nickname,
+      avatar_url: avatarUrl,
+    });
+
+    if (profileError) throw profileError;
+
+    this.#user.set(signUp.user);
+    await this.#loadProfile(signUp.user.id);
+    return signUp;
+  }
+
+  async updateProfile(avatarUrl: string) {
+    const user = this.#user();
+    if (!user) throw new Error('No hay usuario autenticado');
+
+    const { error } = await this.supabase
+      .from('profiles')
+      .update({ avatar_url: avatarUrl })
+      .eq('id', user.id);
+
+    if (error) throw error;
+    await this.#loadProfile(user.id);
+  }
+
   async getProfiles(): Promise<Profile[]> {
     const { data, error } = await this.supabase
       .from('profiles')
@@ -88,6 +104,16 @@ export class AuthService {
       .order('created_at', { ascending: true });
     if (error) throw error;
     return data ?? [];
+  }
+
+  async getProfileById(id: string): Promise<Profile | null> {
+    const { data, error } = await this.supabase
+      .from('profiles')
+      .select('*')
+      .eq('id', id)
+      .single<Profile>();
+    if (error) return null;
+    return data ?? null;
   }
 
   async signOut() {

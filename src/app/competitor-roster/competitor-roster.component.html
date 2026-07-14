@@ -1,0 +1,43 @@
+<div class="competitor-view">
+  @if (notFound) {
+    <p class="error-msg">Entrenador no encontrado.</p>
+    <button class="btn-back" (click)="goBack()">Volver al Roster</button>
+  }
+
+  @if (competitor; as c) {
+    <div class="header-section">
+      <img
+        [src]="c.avatar_url || 'fondoPock.webp'"
+        [alt]="c.nickname"
+        class="avatar" />
+      <h2 class="trainer-name">{{ c.nickname }}</h2>
+      <span class="trainer-label">Bolsa del rival</span>
+    </div>
+
+    @if (!loaded) {
+      <p class="loading-msg">Cargando…</p>
+    }
+
+    @for (tier of tiers; track tier) {
+      @if (grouped[tier].length) {
+        <div class="tier-section">
+          <h3 class="tier-title">{{ tier }}</h3>
+          <div class="pokemon-row">
+            @for (p of grouped[tier]; track p.id) {
+              <div class="pokemon-item">
+                <img [src]="p.sprite_url" [alt]="p.name" class="item-sprite" loading="lazy" />
+                <span class="item-name">{{ p.name }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    }
+
+    @if (isEmpty) {
+      <p class="empty-msg">Este entrenador aún no tiene Pokémon.</p>
+    }
+
+    <button class="btn-back" (click)="goBack()">Volver al Roster</button>
+  }
+</div>

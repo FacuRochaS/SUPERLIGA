@@ -1,0 +1,40 @@
+<div class="pokedex">
+  <h2 class="section-title">Pokédex</h2>
+
+  <div class="search-wrapper">
+    <input
+      class="search-input"
+      type="text"
+      placeholder="Buscar Pokémon…"
+      [ngModel]="searchTerm()"
+      (ngModelChange)="onSearch($event)"
+      autocomplete="off" />
+  </div>
+
+  @if (loading()) {
+    <p class="loading-msg">Cargando Pokémon…</p>
+  }
+
+  @if (error()) {
+    <p class="error-msg">{{ error() }}</p>
+  }
+
+  @if (!loading() && !error()) {
+    <div class="pokemon-grid">
+      @for (p of filteredPokemons(); track p.id) {
+        <div class="pokemon-card">
+          <img
+            [src]="p.spriteUrl"
+            [alt]="p.name"
+            class="sprite"
+            loading="lazy" />
+          <span class="pokemon-name">{{ p.name | uppercase }}</span>
+        </div>
+      }
+    </div>
+  }
+
+  @if (!loading() && !error() && filteredPokemons().length === 0) {
+    <p class="empty-msg">No se encontraron Pokémon.</p>
+  }
+</div>

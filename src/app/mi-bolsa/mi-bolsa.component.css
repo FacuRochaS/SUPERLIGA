@@ -1,0 +1,91 @@
+.bolsa {
+  padding-top: 0.5rem;
+}
+
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.loading-msg {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 0.8rem;
+}
+
+.tier-section {
+  margin-bottom: 1.5rem;
+}
+
+.tier-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  color: rgba(255, 140, 0, 0.6);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+  padding-left: 0.25rem;
+}
+
+.pokemon-row {
+  display: flex;
+  gap: 0.6rem;
+  overflow-x: auto;
+  padding-bottom: 0.4rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.pokemon-row::-webkit-scrollbar {
+  display: none;
+}
+
+.pokemon-item {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  background: linear-gradient(145deg, #1a1a1a 0%, #0a0a0a 100%);
+  border: 1px solid rgba(255, 68, 0, 0.15);
+  border-radius: 12px;
+  padding: 0.6rem;
+  width: 100px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.pokemon-item:hover {
+  border-color: rgba(255, 68, 0, 0.5);
+  box-shadow:
+    0 0 10px rgba(255, 68, 0, 0.2),
+    0 0 20px rgba(255, 68, 0, 0.1);
+}
+
+.item-sprite {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.item-name {
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: capitalize;
+  letter-spacing: 0.03em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 90px;
+}
+
+.empty-msg {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}

@@ -24,17 +24,6 @@
               autocomplete="off" />
           </div>
 
-          <div class="input-group">
-            <label for="avatar">URL de Foto de Perfil</label>
-            <input
-              id="avatar"
-              type="text"
-              name="avatarUrl"
-              [(ngModel)]="avatarUrl"
-              placeholder="https://ejemplo.com/foto.jpg"
-              autocomplete="off" />
-          </div>
-
           @if (error) {
             <p class="error-msg">{{ error }}</p>
           }
@@ -43,6 +32,11 @@
             {{ loading ? 'Ingresando…' : 'Ingresar' }}
           </button>
         </form>
+
+        <p class="switch-link">
+          ¿No tenés cuenta?
+          <a routerLink="/register">Crear cuenta</a>
+        </p>
       </div>
     }
   </div>

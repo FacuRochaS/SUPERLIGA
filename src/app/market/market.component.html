@@ -1,0 +1,128 @@
+<div class="market">
+  <h2 class="section-title">Mercado de Fichajes</h2>
+
+  <div class="tabs">
+    <button
+      class="tab"
+      [class.active]="activeTab === 'recibidas'"
+      (click)="activeTab = 'recibidas'">
+      Propuestas Recibidas
+      @if (recibidas.length) {
+        <span class="tab-badge">{{ recibidas.length }}</span>
+      }
+    </button>
+    <button
+      class="tab"
+      [class.active]="activeTab === 'enviadas'"
+      (click)="activeTab = 'enviadas'">
+      Mis Ofertas Enviadas
+      @if (enviadas.length) {
+        <span class="tab-badge">{{ enviadas.length }}</span>
+      }
+    </button>
+  </div>
+
+  @if (error) {
+    <p class="error-msg">{{ error }}</p>
+  }
+
+  @if (loading) {
+    <p class="loading-msg">Cargando…</p>
+  }
+
+  @if (activeTab === 'recibidas') {
+    @if (!loading && recibidas.length === 0) {
+      <p class="empty-msg">No tenés propuestas recibidas.</p>
+    }
+
+    @for (t of recibidas; track t.id) {
+      <div class="trade-card">
+        <div class="trade-header">
+          <img [src]="t.solicitante?.avatar_url || 'fondoPock.webp'" class="user-avatar" />
+          <span class="user-name">{{ t.solicitante?.nickname || 'Desconocido' }}</span>
+          <span class="status-badge" [class]="'status-' + t.estado">{{ estadoLabel(t.estado) }}</span>
+        </div>
+
+        <div class="trade-body">
+          <div class="poke-side">
+            <img [src]="t.solicitado?.sprite_url" class="poke-sprite" loading="lazy" />
+            <span class="poke-label">Quiere tu</span>
+            <span class="poke-name">{{ t.solicitado?.name || '?' }}</span>
+          </div>
+
+          <div class="trade-vs">
+            <span class="vs-icon">↔</span>
+          </div>
+
+          <div class="poke-side">
+            <img [src]="t.ofrecido?.sprite_url" class="poke-sprite" loading="lazy" />
+            <span class="poke-label">Te ofrece</span>
+            <span class="poke-name">{{ t.ofrecido?.name || '?' }}</span>
+          </div>
+        </div>
+
+        @if (t.estado === 'pendiente') {
+          <div class="trade-actions">
+            <button
+              class="btn-accept"
+              [disabled]="actionLoading === t.id"
+              (click)="aceptar(t.id)">
+              {{ actionLoading === t.id ? '…' : '✓ Aceptar Trato' }}
+            </button>
+            <button
+              class="btn-reject"
+              [disabled]="actionLoading === t.id"
+              (click)="rechazar(t.id)">
+              {{ actionLoading === t.id ? '…' : '✕ Rechazar' }}
+            </button>
+          </div>
+        }
+      </div>
+    }
+  }
+
+  @if (activeTab === 'enviadas') {
+    @if (!loading && enviadas.length === 0) {
+      <p class="empty-msg">No enviaste ofertas todavía.</p>
+    }
+
+    @for (t of enviadas; track t.id) {
+      <div class="trade-card">
+        <div class="trade-header">
+          <img [src]="t.receptor?.avatar_url || 'fondoPock.webp'" class="user-avatar" />
+          <span class="user-name">Para {{ t.receptor?.nickname || 'Desconocido' }}</span>
+          <span class="status-badge" [class]="'status-' + t.estado">{{ estadoLabel(t.estado) }}</span>
+        </div>
+
+        <div class="trade-body">
+          <div class="poke-side">
+            <img [src]="t.ofrecido?.sprite_url" class="poke-sprite" loading="lazy" />
+            <span class="poke-label">Ofreces</span>
+            <span class="poke-name">{{ t.ofrecido?.name || '?' }}</span>
+          </div>
+
+          <div class="trade-vs">
+            <span class="vs-icon">↔</span>
+          </div>
+
+          <div class="poke-side">
+            <img [src]="t.solicitado?.sprite_url" class="poke-sprite" loading="lazy" />
+            <span class="poke-label">Pides</span>
+            <span class="poke-name">{{ t.solicitado?.name || '?' }}</span>
+          </div>
+        </div>
+
+        @if (t.estado === 'pendiente') {
+          <div class="trade-actions">
+            <button
+              class="btn-cancel"
+              [disabled]="actionLoading === t.id"
+              (click)="cancelar(t.id)">
+              {{ actionLoading === t.id ? '…' : 'Cancelar oferta' }}
+            </button>
+          </div>
+        }
+      </div>
+    }
+  }
+</div>

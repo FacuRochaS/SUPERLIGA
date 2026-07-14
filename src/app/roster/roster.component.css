@@ -25,6 +25,7 @@
   border-radius: 12px;
   padding: 0.75rem;
   transition: background 0.3s;
+  cursor: pointer;
 }
 
 .participant-card:hover {

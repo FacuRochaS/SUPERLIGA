@@ -1,0 +1,257 @@
+.market {
+  padding-top: 0.5rem;
+}
+
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.tab {
+  flex: 1;
+  padding: 0.6rem 0.5rem;
+  border: 1px solid rgba(255, 68, 0, 0.15);
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.tab.active {
+  border-color: #ff4500;
+  color: #ff8c00;
+  background: rgba(255, 68, 0, 0.08);
+}
+
+.tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ff4500;
+  color: #fff;
+  font-size: 0.55rem;
+  font-weight: 700;
+  margin-left: 0.3rem;
+  vertical-align: middle;
+}
+
+.error-msg {
+  color: #ff2a00;
+  font-size: 0.75rem;
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.loading-msg {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 0.8rem;
+  margin: 2rem 0;
+}
+
+.empty-msg {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+.trade-card {
+  background: linear-gradient(145deg, #1a1a1a 0%, #0a0a0a 100%);
+  border: 1px solid rgba(255, 68, 0, 0.15);
+  border-radius: 14px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  transition: border-color 0.3s;
+}
+
+.trade-card:hover {
+  border-color: rgba(255, 68, 0, 0.3);
+}
+
+.trade-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(255, 68, 0, 0.3);
+}
+
+.user-name {
+  flex: 1;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.05em;
+}
+
+.status-badge {
+  font-size: 0.55rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.status-pendiente {
+  background: rgba(255, 140, 0, 0.2);
+  color: #ff8c00;
+}
+
+.status-aceptado {
+  background: rgba(0, 204, 102, 0.2);
+  color: #00cc66;
+}
+
+.status-rechazado {
+  background: rgba(255, 42, 0, 0.2);
+  color: #ff2a00;
+}
+
+.status-cancelado {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.trade-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.poke-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.poke-sprite {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.poke-label {
+  font-size: 0.55rem;
+  color: rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.poke-name {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: capitalize;
+  letter-spacing: 0.05em;
+}
+
+.trade-vs {
+  flex-shrink: 0;
+}
+
+.vs-icon {
+  font-size: 1.3rem;
+  color: rgba(255, 68, 0, 0.5);
+}
+
+.trade-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.btn-accept {
+  flex: 1;
+  padding: 0.65rem;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #00aa55, #00dd77);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: box-shadow 0.3s, transform 0.2s;
+  box-shadow: 0 0 8px rgba(0, 204, 102, 0.2);
+}
+
+.btn-accept:hover:not(:disabled) {
+  box-shadow: 0 0 16px rgba(0, 204, 102, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-reject {
+  flex: 1;
+  padding: 0.65rem;
+  border: 1px solid rgba(255, 42, 0, 0.4);
+  border-radius: 10px;
+  background: transparent;
+  color: #ff2a00;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-reject:hover:not(:disabled) {
+  background: rgba(255, 42, 0, 0.1);
+  border-color: #ff2a00;
+}
+
+.btn-cancel {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-cancel:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.btn-accept:disabled,
+.btn-reject:disabled,
+.btn-cancel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

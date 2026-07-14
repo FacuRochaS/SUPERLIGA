@@ -13,14 +13,14 @@
       </div>
     </div>
 
-    @for (p of participants; track p.name) {
-      <div class="participant-card">
+    @for (p of participants; track p.id) {
+      <div class="participant-card" (click)="goToProfile(p.id)">
         <div class="avatar">
           <img [src]="p.photo" [alt]="p.name">
         </div>
         <div class="info">
           <span class="name">{{ p.name }}</span>
-          <span class="status">Entrenador</span>
+          <span class="status">Ver bolsa →</span>
         </div>
       </div>
     }

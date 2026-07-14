@@ -1,0 +1,141 @@
+.profile-page {
+  padding-top: 0.5rem;
+}
+
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.profile-card {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #1a1a1a 0%, #050505 100%);
+  border: 1px solid rgba(255, 68, 0, 0.2);
+}
+
+.avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ff4500;
+  box-shadow:
+    0 0 12px rgba(255, 69, 0, 0.4),
+    0 0 24px rgba(255, 69, 0, 0.2);
+}
+
+.nickname {
+  font-family: 'Cinzel', serif;
+  font-size: 1.25rem;
+  color: #fff;
+  letter-spacing: 0.1em;
+}
+
+.input-group {
+  margin-bottom: 1.5rem;
+}
+
+.input-group label {
+  display: block;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.input-group input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(255, 68, 0, 0.4);
+  color: #ff8c00;
+  font-size: 1rem;
+  padding: 0.5rem 0;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+  border-bottom-color: #ff2a00;
+}
+
+.input-group input::placeholder {
+  color: rgba(255, 255, 255, 0.1);
+}
+
+.error-msg {
+  color: #ff2a00;
+  font-size: 0.75rem;
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+.success-msg {
+  color: #00cc66;
+  font-size: 0.75rem;
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+.btn-save {
+  width: 100%;
+  padding: 0.85rem;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ff2a00, #ff8c00);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: box-shadow 0.3s, transform 0.2s;
+  box-shadow: 0 0 10px rgba(255, 68, 0, 0.2);
+  margin-bottom: 1rem;
+}
+
+.btn-save:hover:not(:disabled) {
+  box-shadow:
+    0 0 20px rgba(255, 68, 0, 0.5),
+    0 0 40px rgba(255, 68, 0, 0.25);
+  transform: translateY(-1px);
+}
+
+.btn-save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-signout {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid rgba(255, 68, 0, 0.3);
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-signout:hover {
+  border-color: #ff2a00;
+  color: #ff2a00;
+}

@@ -1,0 +1,27 @@
+<div class="bolsa">
+  <h2 class="section-title">Mi Franquicia</h2>
+
+  @if (!loaded) {
+    <p class="loading-msg">Cargando…</p>
+  }
+
+  @for (tier of tiers; track tier) {
+    @if (grouped[tier].length) {
+      <div class="tier-section">
+        <h3 class="tier-title">{{ tier }}</h3>
+        <div class="pokemon-row">
+          @for (p of grouped[tier]; track p.id) {
+            <div class="pokemon-item">
+              <img [src]="p.sprite_url" [alt]="p.name" class="item-sprite" loading="lazy" />
+              <span class="item-name">{{ p.name }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  }
+
+  @if (isEmpty) {
+    <p class="empty-msg">Aún no tenés Pokémon en tu franquicia.</p>
+  }
+</div>

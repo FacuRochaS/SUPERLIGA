@@ -1,0 +1,44 @@
+<div class="profile-page">
+  <h2 class="section-title">Mi Perfil</h2>
+
+  @if (profile; as p) {
+    <div class="profile-card">
+      <div class="avatar-section">
+        <img
+          [src]="p.avatar_url || 'fondoPock.webp'"
+          [alt]="p.nickname"
+          class="avatar" />
+        <span class="nickname">{{ p.nickname }}</span>
+      </div>
+
+      <form (ngSubmit)="save()" #form="ngForm" novalidate>
+        <div class="input-group">
+          <label for="avatar">URL de Foto de Perfil</label>
+          <input
+            id="avatar"
+            type="text"
+            name="avatarUrl"
+            [(ngModel)]="avatarUrl"
+            placeholder="https://ejemplo.com/foto.jpg"
+            autocomplete="off" />
+        </div>
+
+        @if (error) {
+          <p class="error-msg">{{ error }}</p>
+        }
+
+        @if (success) {
+          <p class="success-msg">¡Perfil actualizado!</p>
+        }
+
+        <button type="submit" class="btn-save" [disabled]="loading">
+          {{ loading ? 'Guardando…' : 'Guardar cambios' }}
+        </button>
+      </form>
+
+      <button class="btn-signout" (click)="signOut()">
+        Cerrar sesión
+      </button>
+    </div>
+  }
+</div>
