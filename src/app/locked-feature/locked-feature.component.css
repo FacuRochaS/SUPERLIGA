@@ -1,0 +1,35 @@
+.locked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  filter: grayscale(100%);
+  opacity: 0.45;
+}
+
+.lock-icon {
+  margin-bottom: 1.5rem;
+}
+
+.lock-icon svg {
+  width: 64px;
+  height: 64px;
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.name {
+  font-family: 'Cinzel', serif;
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.msg {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.18);
+  letter-spacing: 0.05em;
+}

@@ -1,0 +1,49 @@
+<div class="landing">
+  <video #videoPlayer class="video-bg" autoplay muted playsinline preload="auto" poster="/fondoPock.webp">
+    <source src="/Videopok.mp4" type="video/mp4">
+  </video>
+
+  <div class="overlay" [class.fade]="overlayFade"></div>
+
+  <div class="content">
+    <h1 class="epic-title" [class.visible]="showTitle">SUPERLIGA POKÉMON</h1>
+
+    @if (showAuth) {
+      <div class="login-card">
+        <p class="card-subtitle">Acceso al torneo</p>
+
+        <form (ngSubmit)="onSubmit()" #form="ngForm" novalidate>
+          <div class="input-group">
+            <label for="nickname">Nickname</label>
+            <input
+              id="nickname"
+              type="text"
+              name="nickname"
+              [(ngModel)]="nickname"
+              placeholder="Tu nombre de entrenador"
+              autocomplete="off" />
+          </div>
+
+          <div class="input-group">
+            <label for="avatar">URL de Foto de Perfil</label>
+            <input
+              id="avatar"
+              type="text"
+              name="avatarUrl"
+              [(ngModel)]="avatarUrl"
+              placeholder="https://ejemplo.com/foto.jpg"
+              autocomplete="off" />
+          </div>
+
+          @if (error) {
+            <p class="error-msg">{{ error }}</p>
+          }
+
+          <button type="submit" class="btn-ingresar" [disabled]="loading">
+            {{ loading ? 'Ingresando…' : 'Ingresar' }}
+          </button>
+        </form>
+      </div>
+    }
+  </div>
+</div>

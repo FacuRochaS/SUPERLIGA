@@ -1,0 +1,28 @@
+<div class="roster">
+  <h2 class="section-title">Inscritos</h2>
+
+  <div class="participants-list">
+    <div class="participant-card current-user">
+      <div class="avatar">
+        <img [src]="currentUserPhoto" [alt]="currentUserNickname">
+        <div class="badge">TÚ</div>
+      </div>
+      <div class="info">
+        <span class="name">{{ currentUserNickname }}</span>
+        <span class="status">Registrado</span>
+      </div>
+    </div>
+
+    @for (p of participants; track p.name) {
+      <div class="participant-card">
+        <div class="avatar">
+          <img [src]="p.photo" [alt]="p.name">
+        </div>
+        <div class="info">
+          <span class="name">{{ p.name }}</span>
+          <span class="status">Entrenador</span>
+        </div>
+      </div>
+    }
+  </div>
+</div>
